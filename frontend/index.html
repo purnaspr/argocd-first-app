@@ -3,296 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CloudKart | Online Shopping Site for Mobiles, Fashion & Electronics</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: #f1f3f6; color: #212121; }
-
-    /* Flipkart Blue Navbar */
-    .navbar { background: #2874f0; color: white; padding: 12px 5%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-    .logo { font-size: 22px; font-weight: 800; font-style: italic; letter-spacing: 0.5px; }
-    .logo span { color: #ffe500; font-size: 12px; display: block; font-weight: 600; }
-    .search-bar { width: 42%; padding: 9px 15px; border-radius: 2px; border: none; outline: none; font-size: 14px; }
-    .nav-actions { display: flex; gap: 18px; align-items: center; }
-    .nav-btn { background: white; color: #2874f0; border: none; padding: 7px 16px; font-weight: 700; border-radius: 2px; cursor: pointer; }
-    .nav-link { color: white; font-weight: 600; cursor: pointer; font-size: 15px; }
-    .version-pill { background: #10b981; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
-
-    /* Category Bar */
-    .categories { background: white; padding: 12px 5%; display: flex; gap: 25px; border-bottom: 1px solid #e0e0e0; justify-content: center; }
-    .cat-btn { background: none; border: none; font-size: 15px; font-weight: 600; color: #333; cursor: pointer; padding: 6px 14px; border-radius: 20px; }
-    .cat-btn.active, .cat-btn:hover { background: #2874f0; color: white; }
-
-    /* Product Grid */
-    .container { max-width: 1280px; margin: 20px auto; padding: 0 15px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-    .card { background: white; border-radius: 4px; padding: 16px; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
-    .card img { width: 100%; height: 190px; object-fit: cover; border-radius: 4px; margin-bottom: 12px; }
-    .cat-tag { font-size: 11px; color: #878787; text-transform: uppercase; font-weight: 700; }
-    .title { font-size: 15px; font-weight: 600; margin: 5px 0; color: #212121; }
-    .rating { background: #388e3c; color: white; font-size: 12px; padding: 2px 7px; border-radius: 3px; font-weight: 700; display: inline-block; width: fit-content; }
-    .price-row { margin: 10px 0; display: flex; align-items: baseline; gap: 8px; }
-    .price { font-size: 19px; font-weight: 700; }
-    .orig-price { font-size: 13px; color: #878787; text-decoration: line-through; }
-    .discount { font-size: 13px; color: #388e3c; font-weight: 700; }
-    .btn-group { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-cart { flex: 1; background: #ff9f00; color: white; border: none; padding: 10px; font-weight: 700; border-radius: 2px; cursor: pointer; }
-    .btn-buy { flex: 1; background: #fb641b; color: white; border: none; padding: 10px; font-weight: 700; border-radius: 2px; cursor: pointer; }
-
-    /* Modal (Cart & Payment) */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; justify-content: center; align-items: center; }
-    .modal-box { background: white; width: 92%; max-width: 500px; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
-    .modal-header { background: #2874f0; color: white; padding: 14px 20px; display: flex; justify-content: space-between; font-weight: 700; }
-    .modal-body { padding: 20px; max-height: 80vh; overflow-y: auto; }
-    .form-input { width: 100%; padding: 10px; margin: 8px 0 14px; border: 1px solid #ccc; border-radius: 3px; }
-    .cart-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
-
-    /* Orders Section */
-    .orders-panel { background: white; padding: 20px; border-radius: 4px; margin-top: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-    th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
-    th { background: #f8fafc; color: #555; }
-  </style>
+  <meta name="description" content="CloudKart - Shop mobiles, fashion, electronics, home essentials, appliances, beauty, grocery and more at the best prices with fast delivery." />
+  <title>CloudKart | Online Shopping Site for Mobiles, Fashion, Electronics &amp; More</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232874f0'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffe11b'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-
-  <!-- Navbar -->
-  <div class="navbar">
-    <div class="logo">CloudKart <span>Explore Plus ✦</span></div>
-    <input type="text" class="search-bar" id="search-input" placeholder="Search for Mobiles, Fashion, Electronics..." onkeyup="filterProducts()" />
-    <div class="nav-actions">
-      <span class="version-pill" id="version-badge">v1.0.0</span>
-      <span class="nav-link" onclick="scrollToOrders()">My Orders</span>
-      <button class="nav-btn" onclick="openCheckout()">🛒 Cart (<span id="cart-count">0</span>)</button>
+  <div id="topbar" class="topbar">
+    <div class="topbar-inner">
+      <span>⚡ Big Savings Days Live Now — Up to 70% Off</span>
+      <span class="hide-sm">Free delivery above ₹499 &nbsp;•&nbsp; Easy 7-day returns &nbsp;•&nbsp; Secure payments</span>
     </div>
   </div>
 
-  <!-- Categories -->
-  <div class="categories">
-    <button class="cat-btn active" onclick="selectCategory('All', this)">All Products</button>
-    <button class="cat-btn" onclick="selectCategory('Mobiles', this)">📱 Mobiles</button>
-    <button class="cat-btn" onclick="selectCategory('Fashion', this)">👕 Fashion & Dress</button>
-    <button class="cat-btn" onclick="selectCategory('Electronics', this)">💻 Electronics</button>
-  </div>
+  <header class="site-header">
+    <div class="header-main">
+      <div class="header-inner">
+        <a class="brand" href="#/" aria-label="CloudKart Home">
+          <span class="brand-name">CloudKart</span>
+          <span class="brand-tagline">Explore <em>Plus</em> ✦</span>
+        </a>
 
-  <!-- Store Catalog -->
-  <div class="container">
-    <div class="grid" id="product-grid"></div>
+        <form class="search-form" id="search-form" role="search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="search-input" type="search" placeholder="Search for products, brands and more..." autocomplete="off" aria-label="Search products" />
+          <button type="submit">Search</button>
+        </form>
 
-    <!-- Live PostgreSQL Orders Table -->
-    <div class="orders-panel" id="orders-section">
-      <h3>📦 Recent Orders Stored in PostgreSQL Database</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Order ID</th>
-            <th>Customer & Address</th>
-            <th>Items Purchased</th>
-            <th>Amount</th>
-            <th>Payment</th>
-            <th>Transaction ID</th>
-          </tr>
-        </thead>
-        <tbody id="orders-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- Dummy Flipkart Payment Modal -->
-  <div class="modal" id="checkout-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span>CloudKart Secure Checkout</span>
-        <span style="cursor:pointer;" onclick="closeModal()">✕</span>
-      </div>
-      <div class="modal-body">
-        <div id="cart-summary"></div>
-        <h4 style="margin: 12px 0; color:#2874f0;">Total Payable: ₹<span id="total-amount">0</span></h4>
-
-        <label>Full Name</label>
-        <input type="text" id="cust-name" class="form-input" placeholder="e.g. Purna Chandra Rao" />
-
-        <label>Delivery Address</label>
-        <input type="text" id="cust-address" class="form-input" placeholder="Flat/House No, City, Andhra Pradesh" />
-
-        <label>Payment Method</label>
-        <select id="pay-method" class="form-input" onchange="togglePayPlaceholder()">
-          <option value="UPI (PhonePe / GPay)">UPI (PhonePe / GPay)</option>
-          <option value="Credit / Debit Card">Credit / Debit Card</option>
-          <option value="Cash on Delivery">Cash on Delivery</option>
-        </select>
-
-        <input type="text" id="pay-detail" class="form-input" placeholder="Enter UPI ID (e.g. purna@ybl) | Use fail@upi to test decline" value="purna@ybl" />
-
-        <button class="btn-buy" style="width:100%; font-size:16px;" onclick="placeOrder()">CONFIRM & PAY NOW</button>
-        <p id="status-msg" style="margin-top:12px; font-weight:700; text-align:center;"></p>
+        <nav class="header-nav" id="header-nav" aria-label="Main navigation">
+          <a href="#/orders" class="nav-item">
+            <span class="nav-icon">📦</span>
+            <span class="nav-label">Orders</span>
+          </a>
+          <a href="#/wishlist" class="nav-item">
+            <span class="nav-icon">♡</span>
+            <span class="nav-label">Wishlist</span>
+            <span class="nav-count" id="wishlist-count">0</span>
+          </a>
+          <a href="#/cart" class="nav-item">
+            <span class="nav-icon">🛒</span>
+            <span class="nav-label">Cart</span>
+            <span class="nav-count" id="cart-count">0</span>
+          </a>
+          <a href="#/login" class="nav-item" id="nav-auth">
+            <span class="nav-icon" id="nav-auth-icon">👤</span>
+            <span class="nav-label" id="nav-auth-label">Login</span>
+          </a>
+          <a href="#/admin" class="nav-item admin-link" id="nav-admin" style="display:none">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-label">Admin</span>
+          </a>
+        </nav>
       </div>
     </div>
-  </div>
 
-  <script>
-    const API_BASE = 'http://localhost:5000/api';
-    let allProducts = [];
-    let currentCategory = 'All';
-    let cart = [];
+    <div class="category-bar">
+      <div class="category-inner" id="category-nav"></div>
+    </div>
+  </header>
 
-    async function fetchProducts() {
-      const res = await fetch(`${API_BASE}/products`);
-      const data = await res.json();
-      document.getElementById('version-badge').innerText = `Live: ${data.version}`;
-      allProducts = data.products;
-      renderProducts();
-    }
+  <main id="app" class="app-main" tabindex="-1"></main>
 
-    function selectCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts();
-    }
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#/">Contact Us</a>
+        <a href="#/">About CloudKart</a>
+        <a href="#/">Careers</a>
+        <a href="#/products">Our Store</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="#/orders">Track Order</a>
+        <a href="#/orders">Returns &amp; Refunds</a>
+        <a href="#/cart">Shipping Info</a>
+        <a href="#/account">My Account</a>
+      </div>
+      <div class="footer-col">
+        <h4>Consumer Policy</h4>
+        <a href="#/">Return Policy</a>
+        <a href="#/">Terms of Use</a>
+        <a href="#/">Privacy Policy</a>
+        <a href="#/">Security</a>
+      </div>
+      <div class="footer-col footer-about">
+        <h4>CloudKart</h4>
+        <p>A full-stack e-commerce demo built with Node.js, Express, PostgreSQL and a modern shopping UI — deployed with Docker, Kubernetes, Helm and Argo CD.</p>
+        <p class="footer-badge">🔒 100% Secure Payments • Cash on Delivery</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CloudKart. All rights reserved.</span>
+      <span>Demo payments only — no real money is charged.</span>
+    </div>
+  </footer>
 
-    function filterProducts() {
-      renderProducts();
-    }
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
 
-    function renderProducts() {
-      const query = document.getElementById('search-input').value.toLowerCase();
-      const filtered = allProducts.filter(p => {
-        const matchCat = currentCategory === 'All' || p.category === currentCategory;
-        const matchSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-        return matchCat && matchSearch;
-      });
-
-      document.getElementById('product-grid').innerHTML = filtered.map(p => {
-        const discount = Math.round(((p.original_price - p.price) / p.original_price) * 100);
-        return `
-          <div class="card">
-            <div>
-              <img src="${p.image_url}" alt="${p.name}" />
-              <div class="cat-tag">${p.category}</div>
-              <div class="title">${p.name}</div>
-              <div class="rating">${p.rating}</div>
-              <div class="price-row">
-                <span class="price">₹${Number(p.price).toLocaleString('en-IN')}</span>
-                <span class="orig-price">₹${Number(p.original_price).toLocaleString('en-IN')}</span>
-                <span class="discount">${discount}% off</span>
-              </div>
-            </div>
-            <div class="btn-group">
-              <button class="btn-cart" onclick="addToCart(${p.id})">ADD TO CART</button>
-              <button class="btn-buy" onclick="buyNow(${p.id})">BUY NOW</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function addToCart(id) {
-      const item = allProducts.find(p => p.id === id);
-      cart.push(item);
-      document.getElementById('cart-count').innerText = cart.length;
-    }
-
-    function buyNow(id) {
-      const item = allProducts.find(p => p.id === id);
-      cart = [item];
-      document.getElementById('cart-count').innerText = cart.length;
-      openCheckout();
-    }
-
-    function openCheckout() {
-      if (cart.length === 0) return alert('Your cart is empty! Select an item first.');
-      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
-      document.getElementById('total-amount').innerText = total.toLocaleString('en-IN');
-      document.getElementById('cart-summary').innerHTML = cart.map((c, idx) => `
-        <div class="cart-item">
-          <span>${idx + 1}. ${c.name}</span>
-          <strong>₹${Number(c.price).toLocaleString('en-IN')}</strong>
-        </div>
-      `).join('');
-      document.getElementById('status-msg').innerText = '';
-      document.getElementById('checkout-modal').style.display = 'flex';
-    }
-
-    function closeModal() {
-      document.getElementById('checkout-modal').style.display = 'none';
-    }
-
-    function togglePayPlaceholder() {
-      const method = document.getElementById('pay-method').value;
-      const input = document.getElementById('pay-detail');
-      if (method.includes('UPI')) {
-        input.style.display = 'block';
-        input.value = 'purna@ybl';
-      } else if (method.includes('Card')) {
-        input.style.display = 'block';
-        input.value = '4111-2222-3333-4444';
-      } else {
-        input.style.display = 'none';
-        input.value = 'COD';
-      }
-    }
-
-    async function placeOrder() {
-      const customer_name = document.getElementById('cust-name').value;
-      const address = document.getElementById('cust-address').value;
-      const payment_method = document.getElementById('pay-method').value;
-      const payment_detail = document.getElementById('pay-detail').value;
-      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
-      const items_summary = cart.map(c => c.name).join(', ');
-      const msg = document.getElementById('status-msg');
-
-      if (!customer_name || !address) {
-        msg.style.color = 'red';
-        msg.innerText = 'Please enter Name and Delivery Address!';
-        return;
-      }
-
-      msg.style.color = '#2874f0';
-      msg.innerText = 'Processing Payment with Bank...';
-
-      const res = await fetch(`${API_BASE}/checkout`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ customer_name, address, items_summary, amount: total, payment_method, payment_detail })
-      });
-      const data = await res.json();
-
-      if (res.ok) {
-        msg.style.color = 'green';
-        msg.innerText = `✅ Order Placed! Txn ID: ${data.order.transaction_id}`;
-        cart = [];
-        document.getElementById('cart-count').innerText = '0';
-        fetchOrders();
-        setTimeout(closeModal, 1800);
-      } else {
-        msg.style.color = 'red';
-        msg.innerText = `❌ ${data.message || data.error}`;
-      }
-    }
-
-    async function fetchOrders() {
-      const res = await fetch(`${API_BASE}/orders`);
-      const orders = await res.json();
-      document.getElementById('orders-tbody').innerHTML = orders.map(o => `
-        <tr>
-          <td><strong>#ORD${o.id}</strong></td>
-          <td>${o.customer_name}<br><small style="color:#666">${o.address}</small></td>
-          <td>${o.items_summary}</td>
-          <td><strong>₹${Number(o.total_amount).toLocaleString('en-IN')}</strong></td>
-          <td>${o.payment_method} <span style="color:green;font-weight:bold">(${o.payment_status})</span></td>
-          <td><code>${o.transaction_id}</code></td>
-        </tr>
-      `).join('');
-    }
-
-    function scrollToOrders() {
-      document.getElementById('orders-section').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    fetchProducts();
-    fetchOrders();
-  </script>
+  <script src="/js/core.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/catalog.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/checkout.js"></script>
+  <script src="/js/orders.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/app.js"></script>
 </body>
 </html>

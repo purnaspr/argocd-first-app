@@ -2,25 +2,44 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: backend-deployment
+  labels:
+    app: cloudkart
+    component: backend
 spec:
   replicas: {{ .Values.backend.replicaCount }}
   selector:
     matchLabels:
       app: cloudkart
+      component: backend
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   template:
     metadata:
       labels:
         app: cloudkart
+        component: backend
+      annotations:
+        # Changing APP_VERSION triggers a rollout (useful for ArgoCD demos)
+        cloudkart/version: {{ .Values.backend.env.APP_VERSION | quote }}
     spec:
       containers:
-      - name: backend-cloudkart
-        image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
-        imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
-        ports:
-        - containerPort: {{ .Values.backend.service.port }}
-        resources: 
-          {{- toYaml .Values.resources | nindent 12 }}
-        livenessProbe: 
-          {{- toYaml .Values.backend.livenessProbe | nindent 12 }}
-        readinessProbe: 
-          {{- toYaml .Values.backend.readinessProbe | nindent 12 }}
+        - name: backend
+          image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+          imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.backend.service.targetPort }}
+          envFrom:
+            - configMapRef:
+                name: cloudkart-config
+            - secretRef:
+                name: cloudkart-secret
+          livenessProbe:
+            {{- toYaml .Values.backend.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.backend.readinessProbe | nindent 12 }}
+          resources:
+            {{- toYaml .Values.backend.resources | nindent 12 }}

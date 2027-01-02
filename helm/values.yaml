@@ -1,74 +1,91 @@
 backend:
-  replicaCount: 2
+  replicaCount: 1
   image:
     repository: cloudkart-app-backend
     tag: "latest"
     pullPolicy: IfNotPresent
   service:
-    type: clusterIP
+    type: ClusterIP
     port: 5000
     targetPort: 5000
-
+  env:
+    APP_VERSION: "v2.0.0"
+  jwtSecret: "cloudkart-super-secret-jwt-key"
   readinessProbe:
     httpGet:
       path: /api/health
       port: 5000
-    initialDelaySeconds: 20
+    initialDelaySeconds: 15
     periodSeconds: 10
-    timeoutSeconds: 20
-    failureThreshold: 3
-
+    timeoutSeconds: 5
+    failureThreshold: 6
   livenessProbe:
     httpGet:
       path: /api/live
       port: 5000
-    initialDelaySeconds: 20
-    periodSeconds: 10
-    timeoutSeconds: 20
-    failureThreshold: 3
+    initialDelaySeconds: 25
+    periodSeconds: 15
+    timeoutSeconds: 5
+    failureThreshold: 4
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
 
 frontend:
-  replicaCount: 2
+  replicaCount: 1
   image:
-    repository: nginx
-    tag: "alpine"
+    repository: cloudkart-app-frontend
+    tag: "latest"
     pullPolicy: IfNotPresent
-
   service:
-    type: clusterIP
+    type: ClusterIP
     port: 80
     targetPort: 80
-
   readinessProbe:
     httpGet:
       path: /
       port: 80
-    initialDelaySeconds: 10
-    periodSeconds: 8
-    timeoutSeconds: 8
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 5
     failureThreshold: 3
-
   livenessProbe:
     httpGet:
       path: /
       port: 80
     initialDelaySeconds: 10
-    periodSeconds: 8
-    timeoutSeconds: 8
+    periodSeconds: 15
+    timeoutSeconds: 5
     failureThreshold: 3
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
 
 postgres:
   image:
     repository: postgres
     tag: "15-alpine"
     pullPolicy: IfNotPresent
-    database: cloudkart
-    username: postgres
-
-resources:
-  limits:
-    cpu: 200m
-    memory: 256Mi
-  requests:
-    cpu: 120m
-    memory: 128Mi
+  database: cloudkart
+  username: postgres
+  password: postgres123
+  port: 5432
+  storage:
+    size: 1Gi
+    # Leave empty to use the cluster's default StorageClass
+    storageClass: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
