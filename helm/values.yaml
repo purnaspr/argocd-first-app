@@ -1,0 +1,74 @@
+backend:
+  replicaCount: 2
+  image:
+    repository: cloudkart-app-backend
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  service:
+    type: clusterIP
+    port: 5000
+    targetPort: 5000
+
+  readinessProbe:
+    httpGet:
+      path: /api/health
+      port: 5000
+    initialDelaySeconds: 20
+    periodSeconds: 10
+    timeoutSeconds: 20
+    failureThreshold: 3
+
+  livenessProbe:
+    httpGet:
+      path: /api/live
+      port: 5000
+    initialDelaySeconds: 20
+    periodSeconds: 10
+    timeoutSeconds: 20
+    failureThreshold: 3
+
+frontend:
+  replicaCount: 2
+  image:
+    repository: nginx
+    tag: "alpine"
+    pullPolicy: IfNotPresent
+
+  service:
+    type: clusterIP
+    port: 80
+    targetPort: 80
+
+  readinessProbe:
+    httpGet:
+      path: /
+      port: 80
+    initialDelaySeconds: 10
+    periodSeconds: 8
+    timeoutSeconds: 8
+    failureThreshold: 3
+
+  livenessProbe:
+    httpGet:
+      path: /
+      port: 80
+    initialDelaySeconds: 10
+    periodSeconds: 8
+    timeoutSeconds: 8
+    failureThreshold: 3
+
+postgres:
+  image:
+    repository: postgres
+    tag: "15-alpine"
+    pullPolicy: IfNotPresent
+    database: cloudkart
+    username: postgres
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 120m
+    memory: 128Mi
